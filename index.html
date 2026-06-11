@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>קוויז אינטראקטיבי | מבוא לסייבר</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+Hebrew:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --primary: #4f46e5;
+        }
+        
+        body {
+            font-family: 'Noto Sans Hebrew', 'Inter', system-ui, sans-serif;
+        }
+        
+        .quiz-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid #e5e7eb;
+        }
+        
+        .option-btn:hover:not(.answered) {
+            border-color: #6366f1;
+            background-color: #f8fafc;
+            transform: translateY(-1px);
+        }
+        
+        .option-btn.answered {
+            pointer-events: none;
+        }
+        
+        .option-btn.correct {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+            color: #166534;
+        }
+        
+        .option-btn.wrong {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+            color: #991b1b;
+        }
+        
+        .option-btn.selected-correct {
+            border-color: #22c55e;
+            background-color: #dcfce7;
+        }
+        
+        .option-btn.selected-wrong {
+            border-color: #ef4444;
+            background-color: #fee2e2;
+        }
+        
+        .feedback-box {
+            animation: fadeInUp 0.3s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .modern-card {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+        
+        .cyber-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+        }
+        
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        
+        .nav-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-1px);
+        }
+        
+        .progress-bar {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .quiz-bg {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="quiz-bg min-h-screen py-6 px-4">
+    <div class="quiz-container mx-auto">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6 px-1">
+            <div class="flex items-center gap-x-3">
+                <div class="w-11 h-11 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-shield-halved text-white text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">מבוא לסייבר</h1>
+                    <p class="text-sm text-gray-500">קוויז אינטראקטיבי • מבחן לדוגמה</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-x-2 text-xs bg-white px-3 py-1.5 rounded-2xl shadow-sm border">
+                <div class="flex items-center gap-x-1.5">
+                    <i class="fa-solid fa-question-circle text-indigo-500"></i>
+                    <span class="font-medium text-gray-700">38 שאלות</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="modern-card bg-white rounded-3xl p-8 shadow-xl border border-gray-100">
+            <div class="text-center">
+                <div class="mx-auto w-20 h-20 bg-indigo-100 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-graduation-cap text-indigo-600 text-4xl"></i>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-gray-900 mb-3">מוכן לבחון את הידע שלך?</h2>
+                <p class="text-gray-600 mb-8 max-w-md mx-auto">38 שאלות אמריקאיות ממבחן לדוגמה בקורס מבוא לסייבר.<br>ענה נכון וקבל משוב מיידי!</p>
+                
+                <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mb-8">
+                    <div class="bg-gray-50 rounded-2xl p-3 text-center">
+                        <div class="text-2xl font-bold text-indigo-600">38</div>
+                        <div class="text-xs text-gray-500 mt-0.5">שאלות</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-3 text-center">
+                        <div class="text-2xl font-bold text-emerald-600">100%</div>
+                        <div class="text-xs text-gray-500 mt-0.5">ניקוד</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-3 text-center">
+                        <div class="text-2xl font-bold text-amber-600">90</div>
+                        <div class="text-xs text-gray-500 mt-0.5">דקות</div>
+                    </div>
+                </div>
+                
+                <button onclick="startQuiz()" 
+                        class="w-full max-w-xs mx-auto bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 transition-all text-white font-semibold py-4 px-8 rounded-2xl text-lg flex items-center justify-center gap-x-3 shadow-lg hover:shadow-xl">
+                    <span>התחל קוויז</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                
+                <p class="text-xs text-gray-400 mt-6">הקוויז מבוסס בדיוק על שאלות המבחן • ללא שינויים</p>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="hidden modern-card bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+            
+            <!-- Progress -->
+            <div class="px-6 pt-6 pb-4 bg-white border-b">
+                <div class="flex items-center justify-between mb-2.5">
+                    <div class="flex items-center gap-x-2">
+                        <span id="question-counter" class="font-semibold text-gray-700 text-sm"></span>
+                    </div>
+                    <div class="text-xs font-medium px-3 py-1 bg-gray-100 text-gray-600 rounded-full" id="score-counter">
+                        ניקוד: <span class="font-bold text-indigo-600">0</span>/38
+                    </div>
+                </div>
+                
+                <div class="w-full bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar" 
+                         class="progress-bar h-2.5 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-full transition-all duration-500"
+                         style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <!-- Question -->
+            <div class="p-6 pb-4">
+                <div id="question-text" 
+                     class="question-text text-gray-900 font-medium leading-relaxed mb-6 min-h-[70px]">
+                </div>
+                
+                <!-- Options -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Options injected by JS -->
+                </div>
+            </div>
+            
+            <!-- Feedback -->
+            <div id="feedback-container" class="hidden px-6 pb-6">
+                <div id="feedback-box" 
+                     class="feedback-box border rounded-2xl p-5 text-sm">
+                    <!-- Dynamic content -->
+                </div>
+                
+                <div class="flex gap-3 mt-4">
+                    <button onclick="nextQuestion()" 
+                            class="flex-1 nav-btn bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-x-2 text-base">
+                        <span id="next-btn-text">השאלה הבאה</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    
+                    <button onclick="showExplanation()" 
+                            class="nav-btn px-5 py-3.5 border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium rounded-2xl flex items-center justify-center gap-x-2 text-sm">
+                        <i class="fa-solid fa-info-circle"></i>
+                        <span>הסבר</span>
+                    </button>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- END SCREEN -->
+        <div id="end-screen" class="hidden modern-card bg-white rounded-3xl p-8 shadow-xl border border-gray-100 text-center">
+            <div class="mx-auto w-20 h-20 bg-emerald-100 rounded-2xl flex items-center justify-center mb-6">
+                <i class="fa-solid fa-trophy text-emerald-600 text-4xl"></i>
+            </div>
+            
+            <h2 class="text-3xl font-bold text-gray-900 mb-2">סיימת את הקוויז!</h2>
+            <p class="text-gray-600 mb-8">הנה התוצאה שלך</p>
+            
+            <div class="bg-gray-50 rounded-3xl p-6 mb-8">
+                <div class="flex justify-center items-baseline gap-x-2 mb-1">
+                    <span id="final-score" class="text-7xl font-bold text-emerald-600"></span>
+                    <span class="text-2xl text-gray-400">/ 38</span>
+                </div>
+                <div id="final-percentage" class="text-2xl font-semibold text-gray-700"></div>
+                
+                <div class="mt-4 text-sm">
+                    <div id="score-message" class="font-medium"></div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="restartQuiz()" 
+                        class="nav-btn flex items-center justify-center gap-x-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold py-4 px-6 rounded-2xl transition-all">
+                    <i class="fa-solid fa-redo"></i>
+                    <span>התחל מחדש</span>
+                </button>
+                
+                <button onclick="window.location.reload()" 
+                        class="nav-btn flex items-center justify-center gap-x-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-4 px-6 rounded-2xl transition-all">
+                    <span>חזור לדף הראשי</span>
+                </button>
+            </div>
+            
+            <p class="text-xs text-gray-400 mt-6">הקוויז מבוסס ב-100% על שאלות המבחן הרשמי • בהצלחה בלימודים!</p>
+        </div>
+        
+    </div>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#4f46e5');
+        }
+        
+        // Questions Data - exactly from the file, no additions
+        const questions = [
+            {
+                num: 1,
+                question: "כשמדברים על הגנת סייבר - מה זה CIA?",
+                options: [
+                    "א. Confidentiality Integrity & Availability",
+                    "ב. Confidentiality Integration of Access",
+                    "ג. Cyber Influence and Attacks",
+                    "ד. Cyber Attacks Integrity"
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 2,
+                question: "מה המשמעות של INTEGRITY במשולש CIA?",
+                options: [
+                    "א. ביצוע אינטגרציה ווידוא הצלחה בין שתי מערכות מידע",
+                    "ב. בחינת תהליך מחשובי והאינטגרטיביות שלו מערכת ההפעלה ובסיס הנתונים",
+                    "ג. בחינת אינטגרציה בין כלל מערכות ההגנה כגון – אנטי וירוס, FIREWALL ...",
+                    "ד. שמירה על המידע כך שהוא לא ישונה על ידי גורם לא מורשה או מבלי שהתכוונו"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 3,
+                question: "מהו אירוע סייבר?",
+                options: [
+                    "א. מתקפה של האקרים ואקטיביסטים שגורמים לשיתוק הארגון וניתוקו מהעולם החיצון",
+                    "ב. מתקפה של אויב שגורמים לשיתוק הארגון וניתוקו מהעולם החיצון",
+                    "ג. וירוס שחודר לארגון ומפעיל תוכנית לגניבת מידע מהארגון",
+                    "ד. כל אירוע מחשובי שגורם לעבודת מחשוב שונה ממה שתוכנן או שינוי נתונים בצורה לא מורשית"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 4,
+                question: "מה המשמעות של 2 Factor Authentication",
+                options: [
+                    "א. כל התשובות נכונות",
+                    "ב. סיסמה + קוד חד פעמי שנשלח לסלולר",
+                    "ג. סיסמה + טביעת אצבע",
+                    "ד. טביעת אצבע + שאלה אישית שהוזנה בהרשמה"
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 5,
+                question: "בתהליך אכיפה מחשובית של הארגון לגבי הקשחת מנגנון סיסמאות– מה לא נחשב כ- BEST PRACTICE?",
+                options: [
+                    "א. לחייב את המשתמש להחליף סיסמה כל 3 – 6 חודשים",
+                    "ב. לחייב את המשתמש לבחור משפט מסובך כסיסמה חזקה",
+                    "ג. בעת החלפת הסיסמה לא לאפשר למשתמש לבחור סיסמה שהיתה בשימוש ב- 5 הפעמים האחרונות",
+                    "ד. שמירת הסיסמאות ע\"י השרת בצורה מוצפנת"
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 6,
+                question: "מה הם 4 \"משפחות\" המשתמשים בארגון שיש להם גישה למערכות המידע של הארגון?",
+                options: [
+                    "א. עובדי הארגון, מועמדים לקבלה לארגון, ספקים של הארגון וספקי משנה",
+                    "ב. לקוחות של הארגון, משרדי ממשלה ורגולטורים, שותפים עסקיים וכמובן עובדי הארגון",
+                    "ג. עובדי הארגון, ספקים של הארגון, לקוחות ושותפים עסקיים",
+                    "ד. אף תשובה לא נכונה"
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 7,
+                question: "מה המשמעות של = Single Sign ON SSO בארגון ולמה זה נועד?",
+                options: [
+                    "א. מערכת שבונה פרופילים של כל משתמש ומונעת מעובדים שאינם משתייכים לפרופיל לעשות LOGIN לרשת המחשוב",
+                    "ב. בניה הזדהות אחת למערכת מרכזית ואיפשור גישה לכלל היישומים המורשים ע\"י ממשק המערכת המזהה ומערכות המידע האחרות בארגון ללא צורך בהזדהות לכל יישום בנפרד",
+                    "ג. מערכת שתפקידה לזהות כניסות בלתי מורשות לרשת, לנטר, ולהתריע על ניסיונות חדירה לרשת ע\"י משלוח מייל למנהלי המערכת",
+                    "ד. מערכת שבונה ROLES עבור כל תפקיד ומאפשר לכל עובד לגשת למערכות שהוא מורשה לגשת אליהן"
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 8,
+                question: "כשעובד מגיע לארגון מי מתחיל את ה- WORFKFLOW לקבלת הרשאות",
+                options: [
+                    "א. המנהל הישיר שקולט את העובד, שולח למנהל ה- IT את ההגדרות למתן הרשאות",
+                    "ב. מנהל ה- IT פונה למנהל הישיר לקבלת הגדרת תפקיד",
+                    "ג. משאבי אנוש, מעבירים את הפרופיל לקצין הביטחון של הארגון לאישור.",
+                    "ד. משאבי אנוש, מגדירים את התפקיד ושולחים בקשה לאישור למנהלו הישיר של העובד"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 9,
+                question: "במודל CIA האות C מציינת",
+                options: [
+                    "א. Cyber – הכוונה היא להגנה מפני תקיפות במרחב ה-סייבר הארגוני, לסגירת הפרצות",
+                    "ב. Cloud Security – הכוונה היא ליצירת מעגלי אבטחה על תשתיות ענן כאשר הארגון עובד בצורה היברידית",
+                    "ג. Countermeasure – מציאת פערי אבטחת מידע ונקיטת פעילות לסגירת הפערים או צמצומם",
+                    "ד. Confidentiality – הכוונה היא סיווג המידע ושמירה על סודיות היכן שצריך"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 10,
+                question: "מי הם ה\"שחקנים הרעים במגרש\" תקיפות הסייבר",
+                options: [
+                    "א. כל התשובות נכונות",
+                    "ב. מדינות עוינות שאוספות מודיעין ומעצמות שמרכזות את כל המידע אצלהן לצבירת כח והשפעה",
+                    "ג. האקרים שרוצים תהילה ומקום עבודה",
+                    "ד. אקטיביסטים שנלחמים למען מטרות מסוימות"
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 11,
+                question: "מה זה IAM",
+                options: [
+                    "א. Identity And Management",
+                    "ב. Integrity and Access Modifications",
+                    "ג. Identity and Access Management",
+                    "ד. Integrity And Management"
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 12,
+                question: "מה לא צריך לאבטח כשמתקינים תוכנה ארגונית חדשה",
+                options: [
+                    "א. אבטחת התקשורת הנכנסת למחשב",
+                    "ב. צריך לאבטח את תשתית הענן המקושרת לאפליקציה",
+                    "ג. אבטחת API המשמש לתקשורת אפליקטיבית עם אפליקציות אחרות",
+                    "ד. אבטחת תקשורת \\ הממשק בין האפליקציה לבסיס הנתונים"
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 13,
+                question: "מה צריך לכלול פיתוח מאובטח",
+                options: [
+                    "א. בחינת קלט תקין",
+                    "ב. כל פעולה צריך לתעד ב-לוג",
+                    "ג. לצמצם הרשאות או לבטל למפתחים בסביבת ה- PRODUCTION",
+                    "ד. כל פעולה צריך לתעד ב-לוג + בחינת קלט תקין"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 14,
+                question: "איך נמנע תקיפת סייבר דרך EMAIL PHISHING",
+                options: [
+                    "א. נבדוק ונאמת את כתובת ה- EMAIL של השולח, נשלח מייל חזרה לבדיקה האם הכתובת חוקית. במקרה שיש בקשה לקבלת מידע – נשלח תשובה עם מידע חלקי",
+                    "ב. נבדוק שגיאות כתיב, נלחץ על הלינק שנמצא במייל לבדוק אם הוא גולש לאתר של החברה ששלחה אלינו לאימות השולח",
+                    "ג. בשום אופן לא נפתח קובץ צרופה, נגלוש לאתר שנמצא בתוך המייל לבדוק את נכונות השולח ונוודא שהלינק נכון וניתן להגיע לאתר החברה ששלחה",
+                    "ד. נבדוק ונאמת את כתובת ה- EMAIL של השולח, נבדוק את ההקשר של ה- EMAIL לא נפתח בשום אופן את הצרופה המצורפת"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 15,
+                question: "ISO27001 – מה מצוין בתקן כאחריות הנהלת הארגון",
+                options: [
+                    "א. כל התשובות נכונות",
+                    "ב. לאשר תוכנית עבודה להגנת הסייבר",
+                    "ג. לתקצב את תוכנית העבודה",
+                    "ד. לקיים סקר סיכונים אחת לשנה לפחות שבו יוצגו פערי אבטחת המידע"
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 16,
+                question: "מה כדאי להכניס מתוך ISO27001 לחתימת עובד על התחייבות בפרק של אבטחה פיסית",
+                options: [
+                    "א. הסכמה שהם מצולמים בתוך חדרי העבודה",
+                    "ב. לא להתקין אף תוכנה על ה- LAPTOP מבלי לקבל אישור ממשאבי אנוש",
+                    "ג. להודיע לקצין הביטחון על כל גורם לא מורשה שמסתובב במסדרונות הארגון ללא ליווי",
+                    "ד. לחתום על ויתור סודיות רפואית בכדי שהארגון יהיה מודע לצרכים המיוחדים של העובד"
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 17,
+                question: "בהיבט אבטחת מידע מדוע חשוב מאוד שיהיו LOGs בכל מערכת",
+                options: [
+                    "א. בכדי לנטר ולתחקר אירוע סייבר+ בכדי לבחון תוכנות ולמצוא באגים",
+                    "ב. על מנת שנוכל לבחון האם ההדפסות יוצאות במדפסת הנכונה",
+                    "ג. בכדי לבחון תוכנות ולמצוא באגים",
+                    "ד. לבדוק אפקטיביות של עובדים ולמדוד את כמות הזמן שהם עובדים והזמן שהם מקדישים לגלישה באינטרנט"
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 18,
+                question: "מה מצויין תחת User access management ב- ISO27001?",
+                options: [
+                    "א. ניהול קליטת משתמש, ניהול סיסמאות משתמשים, בדיקות רקע על המשתמש",
+                    "ב. ניהול הרשאות משתמש, ניהול סיסמאות של משתמשים, עריכת סקר הרשאות תקופתי",
+                    "ג. ניהול קליטת משתמש, בחינת התאמה של המשתמש ל- ROLE, עריכת סקר הרשאות תקופתי",
+                    "ד. ניהול הרשאות משתמש, ניהול הקבוצות אליהן משתייך המשתמש, עריכת מבחני אבטחת מידע למשתמש"
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 19,
+                question: "במסגרת תהליך פיתוח תוכנה מאובטח (SSDLC), באיזה שלב של מחזור החיים מומלץ לבצע מידול איומים (Threat Modeling)?",
+                options: [
+                    "א. בשלב התחזוקה (Maintenance), לאחר שהמערכת כבר עלתה לסביבת הייצור.",
+                    "ב. בשלב העיצוב והארכיטקטורה (Design), כדי לזהות כשלי אבטחה מובנים לפני כתיבת הקוד.",
+                    "ג. בשלב הבדיקות (Testing), כחלק ממבדקי חדירות (Penetration Testing).",
+                    "ד. בשלב היישום (Implementation), במקביל לכתיבת הקוד על ידי המפתחים."
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 20,
+                question: "מהי המטרה המרכזית של בדיקות קוד סטטיות (SAST - Static Application Security Testing)?",
+                options: [
+                    "א. סריקת חומת האש האפליקטיבית",
+                    "ב. זיהוי חולשות ברכיבי צד שלישי קיימים בלבד.",
+                    "ג. ניתוח קוד המקור ללא הרצתו לצורך איתור חולשות.",
+                    "ד. בדיקת התנהגות האפליקציה בזמן אמת מול תעבורת רשת חיה."
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 21,
+                question: "מהי המשמעות של המונח 'Privilege Escalation' (הסלמת הרשאות) במערכת הפעלה?",
+                options: [
+                    "א. מצב שבו תוקף או תהליך מצליח להשיג רמת הרשאות גבוהה יותר מזו שהוקצתה לו בתחילה.",
+                    "ב. יצירת מספר רב של משתמשים פיקטיביים במערכת ברמת הרשאות נמוכה.",
+                    "ג. הורדת רמת האבטחה של חומת האש המקומית בהשוואה לאבטחת המידע הראשונית.",
+                    "ד. שדרוג גרסת מערכת ההפעלה ללא אישור מנהל הרשת."
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 22,
+                question: "על פי תקן ISO 27001, מהי מטרתה של 'הצהרת הישימות' (SoA - Statement of Applicability)?",
+                options: [
+                    "א. רשימת מצאי של כל שרתי ה-IT בארגון.",
+                    "ב. חוזה משפטי מול הגוף המסמיך המגדיר את עלות המבדק.",
+                    "ג. מסמך המפרט אילו בקרות מתוך נספח A נבחרו ליישום בארגון.",
+                    "ד. מדריך למשתמשי קצה המסביר כיצד להחליף סיסמה."
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 23,
+                question: "איזה תחום בנספח A של תקן ISO 27001 עוסק בבקרות כגון בדיקות רקע לעובדים וחתימה על הסכמי סודיות?",
+                options: [
+                    "א. אבטחת תקשורת ורשתות",
+                    "ב. ניהול נכסים ומידע",
+                    "ג. אבטחה פיזית וסביבתית",
+                    "ד. בקרות משאבי אנוש"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 24,
+                question: "מהי הדרישה המרכזית של בקרת 'סיווג מידע' (Information Classification) בנספח A?",
+                options: [
+                    "א. למחוק מידע ישן באופן אוטומטי אחת לשנה בכדי לחסוך תשומות הגנה.",
+                    "ב. לסווג את המידע הארגוני לפי רמות רגישות כדי להגדיר הגנה מתאימה.",
+                    "ג. לאפשר לכל עובד לגשת לכל קובץ בארגון ללא הגבלה כל עוד לא מדובר במידע סודי.",
+                    "ד. להעביר את כל המידע הארגוני לשרתי ענן מחוץ למדינה."
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 25,
+                question: "איזו בקרה מנספח A דורשת ניהול קפדני של רכיבי קצה, גישה מרחוק ועבודה מהבית?",
+                options: [
+                    "א. בקרת חומות אש ברשת",
+                    "ב. ניהול שינויים בתוכנה ברכיבי קצה",
+                    "ג. ניהול ספקי צד שלישי ואספקת ציוד תקין ומאובטח",
+                    "ד. אבטחת מידע בעבודה מרחוק ומכשירים ניידים"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 26,
+                question: "מי מהבאים מהווה את הבסיס לקביעת הבקרות שיאומצו בארגון לפי תקן ISO 27001?",
+                options: [
+                    "א. המלצות של יצרן החומרה בלבד",
+                    "ב. מספר העובדים הרשומים בחברה",
+                    "ג. תוצאות סקר וניהול סיכונים",
+                    "ד. תקציב רכש חומרי בסוף השנה"
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 27,
+                question: "במודל האחריות המשותפת בענן (Shared Responsibility Model) עבור שירות תשתית (IaaS), על מי חלה האחריות לעדכון מערכת ההפעלה של השרת הווירטואלי?",
+                options: [
+                    "א. האחריות מתבטלת לחלוטין בסביבת ענן",
+                    "ב. על יצרן החומרה של השרת הפיזי",
+                    "ג. על ספק הענן (כמו AWS / Azure / GCP)",
+                    "ד. על הלקוח"
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 28,
+                question: "במודל שירות מסוג SaaS (תוכנה כשירות, למשל Microsoft 365), מה נמצא באחריותו הבלעדית של הלקוח?",
+                options: [
+                    "א. ניהול זהויות, הרשאות גישה למשתמשים ואבטחת הנתונים",
+                    "ב. תחזוקת השרתים הפיזיים ואבטחת מרכז הנתונים",
+                    "ג. עדכון גרסאות התוכנה ומערכת ההפעלה הבסיסית ואבטחת הנתונים והמידע",
+                    "ד. אבטחת הרשת הווירטואלית ושכבת הווירטואליזציה"
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 29,
+                question: "מהו הסיכון המרכזי המכונה 'Cloud Misconfiguration' בעולם הענן?",
+                options: [
+                    "א. הגדרות אבטחה שגויות מצד הלקוח החושפות מידע.",
+                    "ב. חוסר יכולת להתחבר לענן בשל ניתוק ספק האינטרנט הביתי.",
+                    "ג. טעות בחשבונית החיוב החודשית של הספק.",
+                    "ד. קריסת מתח פיזית במרכז הנתונים של ספק הענן."
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 30,
+                question: "מה תפקידו של רכיב CASB (Cloud Access Security Broker) באבטחת ענן?",
+                options: [
+                    "א. לשמש כנקודת אכיפת מדיניות אבטחה בין משתמשי הארגון לבין אפליקציות ענן מרובות.",
+                    "ב. לנהל את חוזי הרכש הפיננסיים מול ספקי אפליקציות הענן מרובות.",
+                    "ג. לבצע גיבוי למידע הנאגר בענן.",
+                    "ד. לנהל ולבקר את מערך ההרשאות בתשתיות ענן מרובות ובדיקת סיווג משרות."
+                ],
+                correctIndex: 0
+            },
+            {
+                num: 31,
+                question: "איזה סוג מתקפה על מערכות AI מבוסס על החדרת מידע מוטה, שגוי או זדוני בשלב אימון המודל (Training Phase)?",
+                options: [
+                    "א. היפוך מודל (Model Inversion)",
+                    "ב. הרעלת נתונים (Data Poisoning)",
+                    "ג. עקיפת הגנות (Prompt Injection)",
+                    "ד. הצפת שאילתות (DDoS)"
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 32,
+                question: "מהי מתקפת 'Prompt Injection' בהקשר של מודלי שפה גדולים (LLMs)?",
+                options: [
+                    "א. הזרקת קוד SQL לבסיס הנתונים הגורמת למודל לעקוף את מגבלות הבטיחות שלו ולספק מידע זדוני או חסוי.",
+                    "ב. שינוי הקידוד של השפה העברית בממשק המשתמש.",
+                    "ג. ניסוח שאילתה מניפולטיבית הגורמת למודל לעקוף את מגבלות הבטיחות שלו ולספק מידע זדוני.",
+                    "ד. גניבת משקולות המודל מתוך הזיכרון הווירטואלי וקבלת מענה חסוי."
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 33,
+                question: "מה האתגר הייחודי באבטחת מודלי AI המכונה קופסה שחורה (Black Box Problem)?",
+                options: [
+                    "א. העובדה ששרתי AI נשמרים תמיד בתוך קופסאות מתכת שחורות במרכז הנתונים.",
+                    "ב. הצורך הבלעדי להשתמש במסכים חשוכים בעת כתיבת קוד ה-AI.",
+                    "ג. הקושי להבין ולצפות במדויק כיצד המודל הגיע להחלטה מסוימת.",
+                    "ד. חוסר היכולת לחבר את המודל לרשת האינטרנט הציבורית."
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 34,
+                question: "מה ההגדרה המדויקת של 'אימות' (Authentication) לעומת 'הרשאה' (Authorization) במערכות IAM?",
+                options: [
+                    "א. אימות מתבצע רק באמצעות כרטיס חכם, והרשאה מתבצעת רק עם סיסמה.",
+                    "ב. אימות מזהה ומוודא מי המשתמש (Identity), בעוד הרשאה קובעת מה מותר לו לעשות (Permissions).",
+                    "ג. אין הבדל מבני, שני המושגים מתארים את תהליך ה-Login ומתן ההרשאות בהתאם לארגון.",
+                    "ד. אימות קובע את זמני הגישה לרשת וחושף אנומליות, והרשאה מקצה סיסמה למשתמשים פעילים."
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 35,
+                question: "מה תפקידו של מנגנון RBAC (Role-Based Access Control)?",
+                options: [
+                    "א. בדיקת שלמות קבצים במערכת ההפעלה באופן תקופתי.",
+                    "ב. חסימת תעבורת רשת זדונית לפי כתובות IP.",
+                    "ג. ניהול הגיבויים של בסיס הנתונים המרכזי.",
+                    "ד. הקצאת הרשאות גישה למשתמשים על בסיס התפקיד."
+                ],
+                correctIndex: 3
+            },
+            {
+                num: 36,
+                question: "מהו החיסרון המרכזי של מערכת אנטי-וירוס המבוססת על חתימות בלבד (Signature-based)?",
+                options: [
+                    "א. היא דורשת כוח עיבוד עצום ומאיטה את המחשב בצורה קריטית.",
+                    "ב. היא אינה מסוגלת לזהות נוזקות חדשות ולא מוכרות (מתקפות יום אפס - Zero Day).",
+                    "ג. היא מייצרת כמות אדירה של התראות שווא (False Positives) על קבצים לגיטימיים.",
+                    "ד. היא פועלת רק כאשר המחשב מנותק לחלוטין מהאינטרנט."
+                ],
+                correctIndex: 1
+            },
+            {
+                num: 37,
+                question: "מהי טכנולוגיית סנדבוקס (Sandbox) המשמשת פתרונות אבטחה מתקדמים?",
+                options: [
+                    "א. תוכנה המיועדת להגבלת שעות הגלישה של ילדים.",
+                    "ב. בסיס נתונים פיזי המוגן מפני שריפות והצפות.",
+                    "ג. סביבה מבודדת ווירטואלית שבה מורץ קובץ חשוד.",
+                    "ד. פרוטוקול להצפנת הודעות בווטסאפ."
+                ],
+                correctIndex: 2
+            },
+            {
+                num: 38,
+                question: "איזה סוג נוזקה מתחזה לתוכנה לגיטימית ומועילה, אך מכילה בתוכה קוד חבוי שמבצע פעולות זדוניות?",
+                options: [
+                    "א. תוכנת כופר (Ransomware)",
+                    "ב. סוס טרויאני (Trojan Horse)",
+                    "ג. תוכנת ריגול (Spyware)",
+                    "ד. רוטקיט (Rootkit)"
+                ],
+                correctIndex: 1
+            }
+        ];
+        
+        // State
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let userAnswers = [];
+        
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            
+            updateScoreDisplay();
+            showQuestion();
+        }
+        
+        function updateScoreDisplay() {
+            const scoreEl = document.getElementById('score-counter');
+            if (scoreEl) {
+                scoreEl.innerHTML = `ניקוד: <span class="font-bold text-indigo-600">${score}</span>/38`;
+            }
+        }
+        
+        function updateProgress() {
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            const bar = document.getElementById('progress-bar');
+            if (bar) bar.style.width = `${progress}%`;
+            
+            const counter = document.getElementById('question-counter');
+            if (counter) {
+                counter.innerHTML = `שאלה <span class="font-bold text-indigo-600">${currentQuestionIndex + 1}</span> מתוך <span class="font-semibold">${questions.length}</span>`;
+            }
+        }
+        
+        function showQuestion() {
+            answered = false;
+            
+            const q = questions[currentQuestionIndex];
+            
+            // Update question text
+            document.getElementById('question-text').innerHTML = q.question;
+            
+            // Update progress
+            updateProgress();
+            updateScoreDisplay();
+            
+            // Clear previous options and feedback
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            document.getElementById('feedback-container').classList.add('hidden');
+            
+            // Create option buttons
+            q.options.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn w-full text-right p-4 rounded-2xl flex items-start gap-3 bg-white hover:bg-gray-50 border-2 border-gray-200`;
+                
+                btn.innerHTML = `
+                    <div class="option-letter flex-shrink-0 mt-0.5 w-7 h-7 rounded-xl bg-gray-100 text-gray-600 font-bold text-sm flex items-center justify-center">
+                        ${optionText.charAt(0)}
+                    </div>
+                    <div class="flex-1 text-gray-800 text-[15px] leading-snug pt-0.5">
+                        ${optionText.substring(3)}
+                    </div>
+                `;
+                
+                btn.onclick = () => selectAnswer(index, btn);
+                
+                optionsContainer.appendChild(btn);
+            });
+        }
+        
+        function selectAnswer(selectedIndex, clickedBtn) {
+            if (answered) return;
+            answered = true;
+            
+            const q = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            
+            if (isCorrect) {
+                score++;
+                userAnswers.push({ questionNum: q.num, correct: true });
+            } else {
+                userAnswers.push({ questionNum: q.num, correct: false, selected: selectedIndex });
+            }
+            
+            updateScoreDisplay();
+            
+            // Disable all buttons and apply styles
+            const allButtons = document.querySelectorAll('#options-container button');
+            
+            allButtons.forEach((btn, idx) => {
+                btn.classList.add('answered');
+                
+                if (idx === q.correctIndex) {
+                    btn.classList.add('correct');
+                    btn.classList.remove('border-gray-200');
+                } 
+                
+                if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+                
+                if (idx === selectedIndex && isCorrect) {
+                    btn.classList.add('selected-correct');
+                }
+            });
+            
+            // Show feedback
+            showFeedback(isCorrect, q, selectedIndex);
+        }
+        
+        function showFeedback(isCorrect, q, selectedIndex) {
+            const feedbackContainer = document.getElementById('feedback-container');
+            const feedbackBox = document.getElementById('feedback-box');
+            
+            feedbackContainer.classList.remove('hidden');
+            
+            const correctOptionText = q.options[q.correctIndex];
+            const correctLetter = correctOptionText.charAt(0);
+            
+            let html = '';
+            
+            if (isCorrect) {
+                html = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-9 h-9 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-check text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-700 text-base mb-0.5">כל הכבוד! תשובה נכונה ✅</div>
+                            <div class="text-emerald-600 text-sm">${correctOptionText}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const selectedText = q.options[selectedIndex];
+                html = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-9 h-9 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-times text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-bold text-red-700 text-base mb-1">טעות</div>
+                            
+                            <div class="mb-3">
+                                <div class="text-xs uppercase tracking-wider text-red-500 font-semibold mb-0.5">התשובה שבחרת:</div>
+                                <div class="text-red-600">${selectedText}</div>
+                            </div>
+                            
+                            <div>
+                                <div class="text-xs uppercase tracking-wider text-emerald-600 font-semibold mb-0.5">התשובה הנכונה:</div>
+                                <div class="font-semibold text-emerald-700">${correctOptionText}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            feedbackBox.innerHTML = html;
+            
+            // Change next button text if last question
+            const nextBtnText = document.getElementById('next-btn-text');
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtnText.textContent = 'סיים קוויז והצג תוצאות';
+            } else {
+                nextBtnText.textContent = 'השאלה הבאה';
+            }
+        }
+        
+        function showExplanation() {
+            const q = questions[currentQuestionIndex];
+            const correctOptionText = q.options[q.correctIndex];
+            
+            const feedbackBox = document.getElementById('feedback-box');
+            
+            // Add explanation section if not already there
+            if (!document.getElementById('explanation-section')) {
+                const explanationHTML = `
+                    <div id="explanation-section" class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="flex items-center gap-x-2 text-xs font-semibold text-gray-500 mb-1.5">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>הסבר מהחומר</span>
+                        </div>
+                        <div class="text-sm text-gray-700 leading-relaxed">
+                            התשובה הנכונה היא <span class="font-bold">${correctOptionText}</span>.<br>
+                            <span class="text-xs text-gray-500">הסבר מפורט נמצא בסיכומי הקורס ובחומר הפתוח שצורף לבחינה.</span>
+                        </div>
+                    </div>
+                `;
+                feedbackBox.insertAdjacentHTML('beforeend', explanationHTML);
+            }
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+        
+        function showEndScreen() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.remove('hidden');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-percentage').innerHTML = `${percentage}% נכונות`;
+            
+            const messageEl = document.getElementById('score-message');
+            
+            let message = '';
+            let colorClass = '';
+            
+            if (percentage >= 90) {
+                message = 'מעולה! שליטה מצוינת בחומר 🎉';
+                colorClass = 'text-emerald-600';
+            } else if (percentage >= 75) {
+                message = 'טוב מאוד! יש לך בסיס חזק 👍';
+                colorClass = 'text-emerald-600';
+            } else if (percentage >= 60) {
+                message = 'סביר. כדאי לחזור על הנושאים החלשים';
+                colorClass = 'text-amber-600';
+            } else {
+                message = 'כדאי להשקיע יותר זמן בחזרה על החומר';
+                colorClass = 'text-red-600';
+            }
+            
+            messageEl.innerHTML = `<span class="${colorClass}">${message}</span>`;
+        }
+        
+        function restartQuiz() {
+            document.getElementById('end-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            
+            // Reset state
+            currentQuestionIndex = 0;
+            score = 0;
+            answered = false;
+            userAnswers = [];
+        }
+        
+        // Keyboard support (optional nice touch)
+        document.addEventListener('keydown', function(e) {
+            const quizScreen = document.getElementById('quiz-screen');
+            if (quizScreen.classList.contains('hidden')) return;
+            
+            if (e.key === 'Enter' || e.key === ' ') {
+                const feedback = document.getElementById('feedback-container');
+                if (!feedback.classList.contains('hidden')) {
+                    e.preventDefault();
+                    nextQuestion();
+                }
+            }
+            
+            if (['1','2','3','4'].includes(e.key)) {
+                const options = document.querySelectorAll('#options-container button');
+                const idx = parseInt(e.key) - 1;
+                if (options[idx] && !answered) {
+                    options[idx].click();
+                }
+            }
+        });
+        
+        // Initialize
+        function init() {
+            initializeTailwind();
+            
+            // Make sure start screen is visible
+            document.getElementById('start-screen').classList.remove('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('end-screen').classList.add('hidden');
+            
+            // Easter egg - click logo to restart from anywhere (dev)
+            const logo = document.querySelector('.fa-shield-halved');
+            if (logo) {
+                logo.addEventListener('click', () => {
+                    if (!document.getElementById('start-screen').classList.contains('hidden')) return;
+                    if (confirm('לחזור למסך הפתיחה?')) {
+                        location.reload();
+                    }
+                });
+            }
+            
+            console.log('%c[Quiz] Interactive Cyber Quiz initialized with 38 questions from the official sample exam.', 'color:#64748b');
+        }
+        
+        // Boot
+        window.onload = init;
+    </script>
+</body>
+</html>
